@@ -1,9 +1,0 @@
-model: Qwen/Qwen2.5-7B-Instruct
-base_url: http://localhost:8000/v1
-temperature: 0
-seed: 42
-max_steps: 10
-prompt_version: v1
-runs_per_bug: 3
-phoenix_endpoint: http://localhost:6006/v1/traces
-project_name: agent-maintenance
