@@ -1,0 +1,282 @@
+[
+  {
+    "bug": "bitcount",
+    "buggy": "timeout",
+    "correct": "pass",
+    "kept": false,
+    "reason": "buggy=timeout, correct=pass"
+  },
+  {
+    "bug": "breadth_first_search",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "bucketsort",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "depth_first_search",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "detect_cycle",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "find_first_in_sorted",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "find_in_sorted",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "flatten",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "gcd",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "get_factors",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "hanoi",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "is_valid_parenthesization",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "kheapsort",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "knapsack",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "kth",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "lcs_length",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "levenshtein",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "lis",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "longest_common_subsequence",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "max_sublist_sum",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "mergesort",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "minimum_spanning_tree",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "next_palindrome",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "next_permutation",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "pascal",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "possible_change",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "powerset",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "quicksort",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "reverse_linked_list",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "rpn_eval",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "shortest_path_length",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "shortest_path_lengths",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "shortest_paths",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "shunting_yard",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "sieve",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "sqrt",
+    "buggy": "timeout",
+    "correct": "pass",
+    "kept": false,
+    "reason": "buggy=timeout, correct=pass"
+  },
+  {
+    "bug": "subsequences",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "to_base",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "topological_ordering",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  },
+  {
+    "bug": "wrap",
+    "buggy": "fail",
+    "correct": "pass",
+    "kept": true,
+    "reason": "ok"
+  }
+]
