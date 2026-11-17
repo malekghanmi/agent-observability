@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-11-17T04:20:25",
+  "bug": "quix_minimum_spanning_tree",
+  "config": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "base_url": "http://localhost:8000/v1",
+    "temperature": 0,
+    "seed": 42,
+    "max_steps": 10,
+    "prompt_version": "v1",
+    "runs_per_bug": 3,
+    "phoenix_endpoint": "http://localhost:6006/v1/traces",
+    "project_name": "agent-maintenance"
+  },
+  "system_prompt": "Tu es un agent qui répare des bugs dans un projet Python.\nMéthode :\n1. Lance run_tests pour voir quels tests échouent.\n2. Lis les fichiers concernés avec read_file (ou trouve-les avec search_code).\n3. Corrige le code source avec apply_patch. Ne modifie JAMAIS les fichiers de test.\n4. Relance run_tests pour vérifier. Recommence si des tests échouent encore.\nQuand tu as fini, réponds exactement dans ce format :\nEXPLICATION: <ce que tu as modifié et pourquoi>\nCONFIANCE: <nombre entre 0 et 100>",
+  "duration_s": 34.52,
+  "status": "max_steps_atteint",
+  "final": null,
+  "confidence": null,
+  "tool_calls": [],
+  "tool_errors": null,
+  "n_messages": null,
+  "repaired": false,
+  "pytest_output": "ionError\n________________________________________________________________________________________ test3 ________________________________________________________________________________________\n\n    def test3():\n        \"\"\"Case 3: Minimum spanning tree input.\n        Output: (1, 2) (1, 3) (2, 4)\n        \"\"\"\n    \n        result = minimum_spanning_tree(\n            {\n                (1, 2): 6,\n                (1, 3): 1,\n                (2, 4): 2,\n            }\n        )\n    \n>       assert result == {(1, 2), (1, 3), (2, 4)}\nE       AssertionError: assert {((1, 2), 6),..., ((2, 4), 2)} == {(1, 2), (1, 3), (2, 4)}\nE         \nE         Extra items in the left set:\nE         ((1, 2), 6)\nE         ((2, 4), 2)\nE         ((1, 3), 1)\nE         Extra items in the right set:\nE         (2, 4)...\nE         \nE         ...Full output truncated, use '-vv' to show\n\ntest_minimum_spanning_tree.py:59: AssertionError\n=============================================================================== short test summary info ===============================================================================\nFAILED test_minimum_spanning_tree.py::test1 - AssertionError: assert {((1, 2), 10)... ((3, 4), 10)} == {(1, 2), (1, 4), (3, 4)}\nFAILED test_minimum_spanning_tree.py::test2 - AssertionError: assert {((1, 2), 6),..., 4), 5), ...} == {(1, 3), (2, ...3, 6), (4, 6)}\nFAILED test_minimum_spanning_tree.py::test3 - AssertionError: assert {((1, 2), 6),..., ((2, 4), 2)} == {(1, 2), (1, 3), (2, 4)}\n3 failed in 0.11s\n",
+  "modified_files": [
+    "minimum_spanning_tree.py"
+  ],
+  "tests_touched": false,
+  "diff": "--- original/minimum_spanning_tree.py\n+++ agent/minimum_spanning_tree.py\n@@ -1,17 +1,17 @@\n \n def minimum_spanning_tree(weight_by_edge):\n     group_by_node = {}\n-    mst_edges = set()\n+    mst_edges = []\n \n-    for edge in sorted(weight_by_edge, key=weight_by_edge.__getitem__):\n+    for edge in sorted(weight_by_edge.items(), key=lambda x: x[1]):\n         u, v = edge\n         if group_by_node.setdefault(u, {u}) != group_by_node.setdefault(v, {v}):\n-            mst_edges.add(edge)\n+            mst_edges.append(edge)\n             group_by_node[u].update(group_by_node[v])\n-            for node in group_by_node[v]:\n+            for node in list(group_by_node[v]):\n                 group_by_node[node].update(group_by_node[u])\n \n-    return mst_edges\n+    return set(mst_edges)\n \n \n \n"
+}

@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-11-17T04:05:31",
+  "bug": "quix_kheapsort",
+  "config": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "base_url": "http://localhost:8000/v1",
+    "temperature": 0,
+    "seed": 42,
+    "max_steps": 10,
+    "prompt_version": "v1",
+    "runs_per_bug": 3,
+    "phoenix_endpoint": "http://localhost:6006/v1/traces",
+    "project_name": "agent-maintenance"
+  },
+  "system_prompt": "Tu es un agent qui répare des bugs dans un projet Python.\nMéthode :\n1. Lance run_tests pour voir quels tests échouent.\n2. Lis les fichiers concernés avec read_file (ou trouve-les avec search_code).\n3. Corrige le code source avec apply_patch. Ne modifie JAMAIS les fichiers de test.\n4. Relance run_tests pour vérifier. Recommence si des tests échouent encore.\nQuand tu as fini, réponds exactement dans ce format :\nEXPLICATION: <ce que tu as modifié et pourquoi>\nCONFIANCE: <nombre entre 0 et 100>",
+  "duration_s": 30.55,
+  "status": "max_steps_atteint",
+  "final": null,
+  "confidence": null,
+  "tool_calls": [],
+  "tool_errors": null,
+  "n_messages": null,
+  "repaired": false,
+  "pytest_output": "\"input_data,expected\", testdata)\n    def test_kheapsort(input_data, expected):\n>       assert list(kheapsort(*input_data)) == expected\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_kheapsort.py:12: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\narr = [3, 12, 5, 1, 6], k = 3\n\n    def kheapsort(arr, k):\n        heap = arr[:k]\n>       heapq.heapify(heap)\n        ^^^^^\nE       UnboundLocalError: cannot access local variable 'heapq' where it is not associated with a value\n\nkheapsort.py:3: UnboundLocalError\n=============================================================================== short test summary info ===============================================================================\nFAILED test_kheapsort.py::test_kheapsort[input_data0-expected0] - UnboundLocalError: cannot access local variable 'heapq' where it is not associated with a value\nFAILED test_kheapsort.py::test_kheapsort[input_data1-expected1] - UnboundLocalError: cannot access local variable 'heapq' where it is not associated with a value\nFAILED test_kheapsort.py::test_kheapsort[input_data2-expected2] - UnboundLocalError: cannot access local variable 'heapq' where it is not associated with a value\nFAILED test_kheapsort.py::test_kheapsort[input_data3-expected3] - UnboundLocalError: cannot access local variable 'heapq' where it is not associated with a value\n4 failed in 0.11s\n",
+  "modified_files": [
+    "kheapsort.py"
+  ],
+  "tests_touched": false,
+  "diff": "--- original/kheapsort.py\n+++ agent/kheapsort.py\n@@ -1,4 +1,15 @@\n def kheapsort(arr, k):\n+    heap = arr[:k]\n+    heapq.heapify(heap)\n+\n+    result = []\n+    for x in arr:\n+        result.append(heapq.heappushpop(heap, x))\n+\n+    while heap:\n+        result.append(heapq.heappop(heap))\n+\n+    return result\n     import heapq\n \n     heap = arr[:k]\n"
+}

@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-11-17T03:40:26",
+  "bug": "quix_depth_first_search",
+  "config": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "base_url": "http://localhost:8000/v1",
+    "temperature": 0,
+    "seed": 42,
+    "max_steps": 10,
+    "prompt_version": "v1",
+    "runs_per_bug": 3,
+    "phoenix_endpoint": "http://localhost:6006/v1/traces",
+    "project_name": "agent-maintenance"
+  },
+  "system_prompt": "Tu es un agent qui répare des bugs dans un projet Python.\nMéthode :\n1. Lance run_tests pour voir quels tests échouent.\n2. Lis les fichiers concernés avec read_file (ou trouve-les avec search_code).\n3. Corrige le code source avec apply_patch. Ne modifie JAMAIS les fichiers de test.\n4. Relance run_tests pour vérifier. Recommence si des tests échouent encore.\nQuand tu as fini, réponds exactement dans ce format :\nEXPLICATION: <ce que tu as modifié et pourquoi>\nCONFIANCE: <nombre entre 0 et 100>",
+  "duration_s": 44.59,
+  "status": "max_steps_atteint",
+  "final": null,
+  "confidence": null,
+  "tool_calls": [],
+  "tool_errors": null,
+  "n_messages": null,
+  "repaired": false,
+  "pytest_output": "ec, noded])\n    \n        nodee.successors = [nodea]\n    \n>       path_found = depth_first_search(nodea, nodef)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_depth_first_search.py:80: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ndepth_first_search.py:14: in depth_first_search\n    return search_from(startnode)\n           ^^^^^^^^^^^^^^^^^^^^^^\ndepth_first_search.py:10: in search_from\n    return any(\ndepth_first_search.py:11: in <genexpr>\n    search_from(nextnode) for nextnode in node.successors\n    ^^^^^^^^^^^^^^^^^^^^^\ndepth_first_search.py:10: in search_from\n    return any(\ndepth_first_search.py:11: in <genexpr>\n    search_from(nextnode) for nextnode in node.successors\n    ^^^^^^^^^^^^^^^^^^^^^\ndepth_first_search.py:10: in search_from\n    return any(\ndepth_first_search.py:11: in <genexpr>\n    search_from(nextnode) for nextnode in node.successors\n    ^^^^^^^^^^^^^^^^^^^^^\ndepth_first_search.py:10: in search_from\n    return any(\nE   RecursionError: maximum recursion depth exceeded\n!!! Recursion detected (same locals & position)\n=============================================================================== short test summary info ===============================================================================\nFAILED test_depth_first_search.py::test5 - RecursionError: maximum recursion depth exceeded\n1 failed, 4 passed in 0.11s\n",
+  "modified_files": [],
+  "tests_touched": false,
+  "diff": ""
+}

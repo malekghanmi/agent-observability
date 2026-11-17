@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-11-17T04:50:09",
+  "bug": "quix_subsequences",
+  "config": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "base_url": "http://localhost:8000/v1",
+    "temperature": 0,
+    "seed": 42,
+    "max_steps": 10,
+    "prompt_version": "v1",
+    "runs_per_bug": 3,
+    "phoenix_endpoint": "http://localhost:6006/v1/traces",
+    "project_name": "agent-maintenance"
+  },
+  "system_prompt": "Tu es un agent qui répare des bugs dans un projet Python.\nMéthode :\n1. Lance run_tests pour voir quels tests échouent.\n2. Lis les fichiers concernés avec read_file (ou trouve-les avec search_code).\n3. Corrige le code source avec apply_patch. Ne modifie JAMAIS les fichiers de test.\n4. Relance run_tests pour vérifier. Recommence si des tests échouent encore.\nQuand tu as fini, réponds exactement dans ce format :\nEXPLICATION: <ce que tu as modifié et pourquoi>\nCONFIANCE: <nombre entre 0 et 100>",
+  "duration_s": 42.53,
+  "status": "max_steps_atteint",
+  "final": null,
+  "confidence": null,
+  "tool_calls": [],
+  "tool_errors": null,
+  "n_messages": null,
+  "repaired": false,
+  "pytest_output": "======================================== short test summary info ===============================================================================\nFAILED test_subsequences.py::test_subsequences[input_data0-expected0] - assert [[1, 2, 3], [...1, 4, 5], ...] == [[1, 2, 3], [...4], [2, 3, 4]]\nFAILED test_subsequences.py::test_subsequences[input_data3-expected3] - assert [[4, 5, 6, 7]...5, 7, 9], ...] == [[4, 5, 6, 7]...5, 8, 9], ...]\nFAILED test_subsequences.py::test_subsequences[input_data4-expected4] - assert [[4, 5, 6, 7,..., 9, 10], ...] == [[4, 5, 6, 7, 8, 9]]\nFAILED test_subsequences.py::test_subsequences[input_data5-expected5] - assert [[1, 2], [1, ..., [1, 7], ...] == [[1, 2], [1, ..., [1, 7], ...]\nFAILED test_subsequences.py::test_subsequences[input_data6-expected6] - assert [[1, 2, 3, 4,...4, 6, 7], ...] == [[1, 2, 3, 4,...4, 6, 8], ...]\nFAILED test_subsequences.py::test_subsequences[input_data7-expected7] - assert [[1, 2, 3, 4]...2, 3, 9], ...] == [[1, 2, 3, 4]...2, 3, 9], ...]\nFAILED test_subsequences.py::test_subsequences[input_data8-expected8] - assert [[1], [2], [3...[5], [6], ...] == [[1], [2], [3...[5], [6], ...]\nFAILED test_subsequences.py::test_subsequences[input_data9-expected9] - assert [[5, 6, 7, 8,...12, ...], ...] == [[5, 6, 7, 8,...11, ...], ...]\nFAILED test_subsequences.py::test_subsequences[input_data10-expected10] - assert [] == [[]]\nFAILED test_subsequences.py::test_subsequences[input_data11-expected11] - assert [] == [[]]\n10 failed, 2 passed in 0.12s\n",
+  "modified_files": [
+    "subsequences.py"
+  ],
+  "tests_touched": false,
+  "diff": "--- original/subsequences.py\n+++ agent/subsequences.py\n@@ -1,9 +1,17 @@\n def subsequences(a, b, k):\n+    results = []\n+    for i in range(a, b + 1):\n+        if k == 1:\n+            results.append([i])\n+        else:\n+            for rest in subsequences(i + 1, b, k - 1):\n+                results.append([i] + rest)\n+    return results\n     if k == 0:\n         return []\n \n     ret = []\n-    for i in range(a, b + 1 - k):\n+    for i in range(a, b + 1):\n         ret.extend(\n             [i] + rest for rest in subsequences(i + 1, b, k - 1)\n         )\n"
+}

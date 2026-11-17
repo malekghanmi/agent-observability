@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-11-17T04:54:41",
+  "bug": "quix_topological_ordering",
+  "config": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "base_url": "http://localhost:8000/v1",
+    "temperature": 0,
+    "seed": 42,
+    "max_steps": 10,
+    "prompt_version": "v1",
+    "runs_per_bug": 3,
+    "phoenix_endpoint": "http://localhost:6006/v1/traces",
+    "project_name": "agent-maintenance"
+  },
+  "system_prompt": "Tu es un agent qui répare des bugs dans un projet Python.\nMéthode :\n1. Lance run_tests pour voir quels tests échouent.\n2. Lis les fichiers concernés avec read_file (ou trouve-les avec search_code).\n3. Corrige le code source avec apply_patch. Ne modifie JAMAIS les fichiers de test.\n4. Relance run_tests pour vérifier. Recommence si des tests échouent encore.\nQuand tu as fini, réponds exactement dans ce format :\nEXPLICATION: <ce que tu as modifié et pourquoi>\nCONFIANCE: <nombre entre 0 et 100>",
+  "duration_s": 42.38,
+  "status": "max_steps_atteint",
+  "final": null,
+  "confidence": null,
+  "tool_calls": [],
+  "tool_errors": null,
+  "n_messages": null,
+  "repaired": false,
+  "pytest_output": "urn.incoming_nodes = [pour]\n        turn.outgoing_nodes = [eat]\n        syrup.incoming_nodes = [mix]\n        syrup.outgoing_nodes = [eat]\n        eat.incoming_nodes = [syrup, turn]\n    \n        result = [\n            x.value\n            for x in topological_ordering(\n                [milk, egg, oil, mix, syrup, griddle, pour, turn, eat]\n            )\n        ]\n    \n        expected = [\n            \"3/4 cup milk\",\n            \"1 egg\",\n            \"1 Tbl oil\",\n            \"heat griddle\",\n            \"1 cup mix\",\n            \"pour 1/4 cup\",\n            \"heat syrup\",\n            \"turn when bubbly\",\n            \"eat\",\n        ]\n>       assert result == expected\nE       AssertionError: assert ['heat griddl...3/4 cup milk'] == ['3/4 cup mil...1/4 cup', ...]\nE         \nE         At index 0 diff: 'heat griddle' != '3/4 cup milk'\nE         Right contains 5 more items, first extra item: '1 cup mix'\nE         Use -v to get more diff\n\ntest_topological_ordering.py:115: AssertionError\n=============================================================================== short test summary info ===============================================================================\nFAILED test_topological_ordering.py::test1 - RuntimeError: deque mutated during iteration\nFAILED test_topological_ordering.py::test2 - RuntimeError: deque mutated during iteration\nFAILED test_topological_ordering.py::test3 - AssertionError: assert ['heat griddl...3/4 cup milk'] == ['3/4 cup mil...1/4 cup', ...]\n3 failed in 0.11s\n",
+  "modified_files": [
+    "topological_ordering.py"
+  ],
+  "tests_touched": false,
+  "diff": "--- original/topological_ordering.py\n+++ agent/topological_ordering.py\n@@ -1,5 +1,21 @@\n def topological_ordering(nodes):\n-    ordered_nodes = [node for node in nodes if not node.incoming_nodes]\n+    from collections import deque\n+    ordered_nodes = deque()\n+    in_degree = {node: len(node.incoming_nodes) for node in nodes}\n+    for node in nodes:\n+        for nextnode in node.outgoing_nodes:\n+            in_degree[nextnode] += 1\n+\n+    queue = [node for node in nodes if in_degree[node] == 0]\n+\n+    while queue:\n+        current_node = queue.pop(0)\n+        ordered_nodes.appendleft(current_node)\n+\n+        for nextnode in current_node.outgoing_nodes:\n+            in_degree[nextnode] -= 1\n+            if in_degree[nextnode] == 0:\n+                queue.append(nextnode)\n \n     for node in ordered_nodes:\n         for nextnode in node.outgoing_nodes:\n"
+}
