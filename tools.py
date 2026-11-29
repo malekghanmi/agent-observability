@@ -59,20 +59,64 @@ def run_tests() -> str:
 
 @tool
 def apply_patch(path: str, old: str, new: str) -> str:
-    """Remplace le texte exact `old` par `new` dans un fichier. `old` doit apparaître une seule fois."""
+    """Remplace un texte exact dans un fichier source autorisé."""
+
+    # Vérifier que le chemin reste dans le workspace.
     file = _safe_path(path)
+
     if file is None:
         return f"ERREUR : chemin interdit '{path}'."
+
     if not file.is_file():
         return f"ERREUR : le fichier '{path}' n'existe pas."
+
+    # Obtenir le chemin relatif au projet.
+    relative = file.relative_to(WORKSPACE)
+
+    # Ces fichiers participent à la vérification ou à l'infrastructure.
+    protected_names = {
+        "conftest.py",
+        "load_testdata.py",
+        "node.py",
+        "__init__.py",
+        "setup.py",
+    }
+
+    # Détecter les fichiers et dossiers de tests.
+    is_test = (
+        file.name.startswith("test_")
+        or file.name.endswith(("_test.py", "_tests.py"))
+        or any("test" in part.lower() for part in relative.parts[:-1])
+    )
+
+    # Autoriser uniquement les sources Python hors fichiers protégés.
+    if file.suffix != ".py" or file.name in protected_names or is_test:
+        return f"ERREUR : modification interdite du fichier protégé '{path}'."
+
+    # Conserver le mécanisme de remplacement existant.
     content = file.read_text()
     count = content.count(old)
+
     if count == 0:
         return "ERREUR : le texte `old` n'a pas été trouvé dans le fichier."
-    if count > 1:
-        return f"ERREUR : le texte `old` apparaît {count} fois, donne un extrait plus précis."
-    file.write_text(content.replace(old, new))
-    return f"Patch appliqué dans {path}."
 
+    if count > 1:
+        return (
+            f"ERREUR : le texte `old` apparaît {count} fois, "
+            "donne un extrait plus précis."
+        )
+
+        # Enregistrer la modification dans le fichier.
+    file.write_text(content.replace(old, new))
+
+    # Exécuter immédiatement les tests après la modification.
+    verification = run_tests.invoke({})
+
+    # Renvoyer au modèle la confirmation et le résultat des tests.
+    return (
+        f"Patch appliqué dans {path}.\n"
+        f"Vérification automatique après patch :\n"
+        f"{verification}"
+    )
 
 TOOLS = [read_file, search_code, run_tests, apply_patch]

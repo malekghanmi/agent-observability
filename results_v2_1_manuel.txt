@@ -1,0 +1,35 @@
+=== Projet agent-v2.1-manuel : 106 exécutions ===
+
+Taux de réparation : 42/106 = 40 %
+Durée moyenne      : 46.4 s
+
+--- 1. Comment les exécutions se terminent ---
+termine                    51 ( 48 %)   dont réparés : 41
+max_steps_atteint          21 ( 20 %)   dont réparés : 1
+appel_outil_mal_forme      18 ( 17 %)   dont réparés : 0
+format_invalide            16 ( 15 %)   dont réparés : 0
+
+--- 2. Par bug ---
+Toujours réparé           : 7/38  ['quix_breadth_first_search', 'quix_bucketsort', 'quix_find_first_in_sorted', 'quix_is_valid_parenthesization', 'quix_shunting_yard', 'quix_sieve', 'quix_to_base']
+Parfois réparé (instable) : 17/38  ['quix_detect_cycle', 'quix_flatten', 'quix_gcd', 'quix_lcs_length', 'quix_levenshtein', 'quix_longest_common_subsequence', 'quix_mergesort', 'quix_minimum_spanning_tree', 'quix_next_palindrome', 'quix_next_permutation', 'quix_possible_change', 'quix_quicksort', 'quix_reverse_linked_list', 'quix_shortest_path_lengths', 'quix_shortest_paths', 'quix_subsequences', 'quix_wrap']
+Jamais réparé             : 14/38
+Réparé au moins une fois  : 24/38 = 63 %
+
+--- 3. Comment l'agent utilise ses outils ---
+(les exécutions max_steps_atteint ne gardent pas leur liste d'outils)
+Exécutions avec au moins un patch     : 95/106
+  ... sans avoir lu le fichier avant  : 16
+  ... sans relancer les tests après   : 80
+Erreurs d'outils (total)              : 154
+Tests modifiés par l'agent (triche)   : 0
+
+--- 4. Confiance (calibration) ---
+Exécutions avec une confiance : 52/106
+Confiance annoncée    nb   confiance moyenne   vraiment réparé
+  0 à  49 %            7      27 %             0 %
+ 50 à  79 %            1      50 %             0 %
+ 80 à  89 %            2      80 %             0 %
+ 90 à 100 %           42     100 %             98 %
+Trop confiant (≥ 80 % mais non réparé) : 3/52
+
+Détail par bug : results/agent-v2.1-manuel_par_bug.csv

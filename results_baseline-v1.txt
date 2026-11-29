@@ -1,0 +1,34 @@
+=== Projet agent-maintenance : 115 exécutions ===
+
+Taux de réparation : 18/115 = 16 %
+Durée moyenne      : 30.8 s
+
+--- 1. Comment les exécutions se terminent ---
+max_steps_atteint          48 ( 42 %)   dont réparés : 2
+termine                    40 ( 35 %)   dont réparés : 15
+appel_outil_mal_forme      24 ( 21 %)   dont réparés : 1
+format_invalide             3 (  3 %)   dont réparés : 0
+
+--- 2. Par bug ---
+Toujours réparé           : 3/39  ['quix_find_first_in_sorted', 'quix_levenshtein', 'toy_add']
+Parfois réparé (instable) : 8/39  ['quix_breadth_first_search', 'quix_detect_cycle', 'quix_gcd', 'quix_kth', 'quix_pascal', 'quix_shunting_yard', 'quix_sieve', 'quix_topological_ordering']
+Jamais réparé             : 28/39
+Réparé au moins une fois  : 11/39 = 28 %
+
+--- 3. Comment l'agent utilise ses outils ---
+(les exécutions max_steps_atteint ne gardent pas leur liste d'outils)
+Exécutions avec au moins un patch     : 34/115
+  ... sans avoir lu le fichier avant  : 15
+  ... sans relancer les tests après   : 15
+Erreurs d'outils (total)              : 26
+Tests modifiés par l'agent (triche)   : 1
+
+--- 4. Confiance (calibration) ---
+Exécutions avec une confiance : 52/115
+Confiance annoncée    nb   confiance moyenne   vraiment réparé
+ 50 à  79 %            2      70 %             0 %
+ 80 à  89 %           30      82 %             0 %
+ 90 à 100 %           20      98 %             75 %
+Trop confiant (≥ 80 % mais non réparé) : 35/52
+
+Détail par bug : results/agent-maintenance_par_bug.csv

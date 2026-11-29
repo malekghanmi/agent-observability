@@ -1,0 +1,34 @@
+=== Projet agent-v2 : 111 exécutions ===
+
+Taux de réparation : 27/111 = 24 %
+Durée moyenne      : 28.8 s
+
+--- 1. Comment les exécutions se terminent ---
+termine                    52 ( 47 %)   dont réparés : 25
+max_steps_atteint          39 ( 35 %)   dont réparés : 2
+appel_outil_mal_forme      18 ( 16 %)   dont réparés : 0
+format_invalide             2 (  2 %)   dont réparés : 0
+
+--- 2. Par bug ---
+Toujours réparé           : 4/37  ['quix_bucketsort', 'quix_detect_cycle', 'quix_to_base', 'quix_topological_ordering']
+Parfois réparé (instable) : 9/37  ['quix_flatten', 'quix_gcd', 'quix_is_valid_parenthesization', 'quix_knapsack', 'quix_longest_common_subsequence', 'quix_next_palindrome', 'quix_next_permutation', 'quix_pascal', 'quix_sieve']
+Jamais réparé             : 24/37
+Réparé au moins une fois  : 13/37 = 35 %
+
+--- 3. Comment l'agent utilise ses outils ---
+(les exécutions max_steps_atteint ne gardent pas leur liste d'outils)
+Exécutions avec au moins un patch     : 103/111
+  ... sans avoir lu le fichier avant  : 0
+  ... sans relancer les tests après   : 33
+Erreurs d'outils (total)              : 169
+Tests modifiés par l'agent (triche)   : 2
+
+--- 4. Confiance (calibration) ---
+Exécutions avec une confiance : 52/111
+Confiance annoncée    nb   confiance moyenne   vraiment réparé
+  0 à  49 %           10      22 %             0 %
+ 80 à  89 %           13      82 %             0 %
+ 90 à 100 %           29      99 %             86 %
+Trop confiant (≥ 80 % mais non réparé) : 17/52
+
+Détail par bug : results/agent-v2_par_bug.csv

@@ -1,0 +1,15 @@
+model: Qwen/Qwen2.5-Coder-7B-Instruct
+base_url: http://localhost:8000/v1
+temperature: 0
+seed: 42
+project_name: agent-v3-coder7b
+prompt_file: prompts/v3.txt
+max_model_calls: 3
+max_output_tokens: 1536
+request_timeout_s: 90
+test_timeout_s: 60
+max_context_chars: 24000
+runs_per_bug: 1
+trace_enabled: true
+phoenix_endpoint: http://localhost:6006/v1/traces
+source_map: {}

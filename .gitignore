@@ -3,3 +3,22 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 workspace/
+
+# Fichiers generes localement
+/runs/
+/runs_v3/
+/workspace/
+/workspace_v3/
+/sauvegardes/
+/logs/
+/etat_code_v3.txt
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
